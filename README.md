@@ -1,0 +1,25 @@
+# AdsUp Marketing website (staging)
+
+Staging build of the new adsup.marketing homepage, for team feedback. It's a static site with no build step, so any static host can serve the repo root.
+
+## What's here
+
+- `index.html`: the homepage. The design markup sits in a `<template>` that `assets/js/dc-lite.js` renders.
+- `assets/js/home.js`: the page's interactions (hero journey, channel map, search funnel, tabs, FAQ).
+- `assets/img/`: AdsUp logo files.
+- `tools/build_from_canvas.py`: regenerates `index.html` and `assets/js/home.js` from the Claude design canvas file.
+
+## Staging rules
+
+- The page has `noindex, nofollow`, and `robots.txt` blocks all crawlers. Remove both at launch.
+- Demo website cards use fictional brands. Bracketed text such as `[CLIENT QUOTE]` and `[X]` marks copy that still needs real content.
+
+## Updating from the design canvas
+
+```
+python3 tools/build_from_canvas.py path/to/Main.dc.html
+```
+
+## Before launch
+
+The page renders in the browser with JavaScript. For production, rebuild it as server-rendered pages (for example, Astro + Keystatic, like the client rebuilds) so search engines and AI crawlers can read the content without running JavaScript.
