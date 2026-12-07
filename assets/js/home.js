@@ -359,8 +359,7 @@ class Component extends DCLogic {
     const po = s.live ? s.pOps : 1;
     const team = [
       ['Danny Felici', 'Partner · 10+ years across BD, admissions, contact center, and digital', '#DCE7F7'],
-      ['James Hull', 'Partner · Former treatment center owner', '#F6DDD3'],
-      ['Jackie Porpiglia', 'Partner · [ROLE AND SHORT BIO]', '#DDEFE5']
+      ['James Hull', 'Partner · Former treatment center owner', '#F6DDD3']
     ].map((d, i) => { const o = ease(c((po - i * 0.12) * 2)); return { name: d[0], role: d[1], tone: d[2], op: o.toFixed(3), x: Math.round((1 - o) * 30) }; });
 
     // FAQ
