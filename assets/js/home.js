@@ -337,8 +337,9 @@ class Component extends DCLogic {
     // Stats
     const pst = ease(s.live ? s.pStats : 1);
     const c1 = String(Math.round(14 * pst));
-    const c2 = '60–' + Math.round(60 + 30 * pst);
-    const c3 = (pst >= 1 ? '3' : (3 * pst).toFixed(1)) + 'x';
+    const c2 = (26.5 * pst).toFixed(1);
+    const c3 = String(Math.round(331 * pst));
+    const c4 = String(Math.round(15 * pst));
 
     // Tabs
     const tabData = [
@@ -382,7 +383,7 @@ class Component extends DCLogic {
       processH: 'auto', workH: s.live ? '2400px' : 'auto',
       phases, replayBuild: () => this.startBuild(),
       edges, edgeLabels, gnodes, modes, panel, hasSel: !!sel || phSel != null, clearSel: () => this.setState({ sel: null, phase: null }),
-      services, sites, workX, c1, c2, c3, tabs, tab, team, faqs
+      services, sites, workX, c1, c2, c3, c4, tabs, tab, team, faqs
     };
   }
 }
