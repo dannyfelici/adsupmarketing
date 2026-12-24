@@ -339,7 +339,7 @@ class Component extends DCLogic {
     const c1 = String(Math.round(14 * pst));
     const c2 = (26.5 * pst).toFixed(1);
     const c3 = String(Math.round(331 * pst));
-    const c4 = String(Math.round(15 * pst));
+    const c4 = (pst >= 1 ? 3.4 : 3.4 * pst).toFixed(1);
 
     // Tabs
     const tabData = [
