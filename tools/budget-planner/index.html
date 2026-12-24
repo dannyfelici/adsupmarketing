@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treatment Center Census Gap Planner | AdsUp</title>
+<meta name="description" content="Plan your treatment center marketing budget from your census. See how many admits and calls you need, and what a realistic monthly investment looks like.">
+<!-- Staging build: keep it out of search results until launch. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../../assets/img/adsup-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+
+*{box-sizing:border-box}
+body{margin:0;background:#FBF8F3;color:#0F1B33;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1E63C9}a:hover{color:#0F3F8C}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.btn{display:inline-block;transition:transform .2s ease,box-shadow .2s ease;background:#1F6FE0;color:#fff;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;text-decoration:none}
+.btn:hover{color:#fff;transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(31,111,224,.55)}
+.lnk{color:#2C3854;text-decoration:none}.lnk:hover{color:#1E63C9}
+.flnk{color:#C3CCDD;text-decoration:none}.flnk:hover{color:#fff}
+.todo{background:#FFF1B8;border-bottom:2px dashed #E0B400;padding:0 3px;border-radius:3px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.88);backdrop-filter:blur(12px);border-bottom:1px solid #ECE5D9}
+header nav{max-width:1280px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1B33}
+.brand img{height:52px;width:52px;display:block}
+.brand span{font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
+.navlinks{display:flex;gap:28px;font-size:15px;font-weight:600;flex-wrap:wrap}
+.navlinks a[aria-current]{color:#1E63C9}
+/* hero */
+.hero{padding:56px 0 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-180px;top:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,#FFE3D8 0%,rgba(255,227,216,0) 70%);pointer-events:none}
+.crumbs{font-size:14px;color:#5E6880;font-weight:600;position:relative;z-index:1}
+.crumbs a{color:#5E6880;text-decoration:none}.crumbs a:hover{color:#1E63C9}
+.eyebrow{display:inline-block;margin-top:28px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E2603F;background:#FFEDE6;padding:6px 12px;border-radius:999px}
+.hero h1{position:relative;z-index:1;font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:18px 0 0;max-width:980px}
+.hero h1 .serif{color:#E2603F}
+.hero .lede{position:relative;z-index:1;font-size:20px;line-height:1.6;color:#2C3854;max-width:760px;margin:22px 0 0}
+.hero .ctas{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;align-items:center}
+.ghost{border:2px solid #0F1B33;color:#0F1B33;font-weight:700;font-size:15px;padding:10px 20px;border-radius:999px;text-decoration:none}
+.ghost:hover{background:#0F1B33;color:#fff}
+.proof{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px;max-width:900px}
+.proof div{background:#fff;border:1px solid #ECE5D9;border-radius:20px;padding:20px 22px}
+.proof b{display:block;font-size:34px;letter-spacing:-.03em;font-weight:800;color:#0F1B33}
+.proof>div>span{font-size:14px;color:#5E6880;font-weight:600}
+.byline{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-top:36px;font-size:14px;color:#5E6880}
+.byline .av{flex-shrink:0;width:40px;height:40px;border-radius:50%;background:#0F1B33;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.byline strong{color:#0F1B33}
+/* cta + footer */
+.cta{padding:0 20px 100px}
+.cta>div{position:relative;overflow:hidden;max-width:1240px;margin:0 auto;border-radius:36px;padding:80px 48px;text-align:center;background:#1F6FE0}
+.cta img{position:absolute;right:-60px;bottom:-70px;width:420px;opacity:.16;pointer-events:none}
+.cta h2{position:relative;font-size:clamp(34px,4.6vw,58px);font-weight:800;line-height:1.05;letter-spacing:-.035em;margin:0 auto;max-width:860px;color:#fff}
+.cta h2 .serif{color:#FFD2C4}
+.cta p{position:relative;color:#E6EFFF;font-size:19px;line-height:1.6;margin:18px auto 0;max-width:620px}
+.cta .row{position:relative;display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.cta .w{background:#fff;color:#0F2F6B;font-weight:800;font-size:17px;padding:17px 28px;border-radius:999px;text-decoration:none}
+.cta .o{border:2px solid rgba(255,255,255,.8);color:#fff;font-weight:700;font-size:17px;padding:15px 26px;border-radius:999px;text-decoration:none}
+footer{background:#0E1A33;color:#EAF2FF}
+footer .top{max-width:1280px;margin:0 auto;padding:56px 32px;display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between}
+footer .cols{display:flex;gap:56px;flex-wrap:wrap;font-size:15px}
+footer .cols>div{display:flex;flex-direction:column;gap:10px}
+footer .h{font-weight:800;color:#fff}
+footer .bot{max-width:1280px;margin:0 auto;padding:20px 32px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#A9B4C9}
+
+details summary{cursor:pointer;list-style:none;font-weight:800;padding:18px 0;display:flex;justify-content:space-between}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";font-size:24px;line-height:1;color:#1F6FE0}
+details[open] summary:after{content:"\2013"}
+.planner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
+.inputs{background:#fff;border:1px solid #ECE5D9;border-radius:28px;padding:30px}
+.step{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em;margin:30px 0 16px}
+.step:first-child{margin-top:0}
+.step span{width:28px;height:28px;border-radius:50%;background:#FFEDE6;color:#E2603F;display:grid;place-items:center;font-size:14px}
+.fld{display:block;font-size:14px;font-weight:700;color:#2C3854;margin-bottom:18px}
+.fld b{float:right;color:#1E63C9}
+.fld input[type=number]{display:block;width:100%;margin-top:8px;font:inherit;font-size:20px;font-weight:800;color:#0F1B33;padding:12px 14px;border:1.5px solid #E3DACB;border-radius:14px;background:#FBF8F3}
+.fld input[type=number]:focus{outline:none;border-color:#1F6FE0;background:#fff}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+input[type=range]{display:block;width:100%;margin-top:12px;accent-color:#1F6FE0;height:22px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;background:#F3EDE3;padding:5px;border-radius:14px}
+.seg button{font:inherit;font-size:14px;font-weight:700;border:0;background:transparent;color:#2C3854;padding:10px 6px;border-radius:10px;cursor:pointer}
+.seg button.on{background:#fff;color:#0F1B33;box-shadow:0 2px 8px -2px rgba(15,27,51,.18)}
+.hint{font-size:14px;color:#5E6880;margin:-6px 0 16px;line-height:1.5}
+.mixbar,.sbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#EEE7DC}
+.mixbar i,.sbar i{transition:flex .35s ease}
+#b1{background:#1F6FE0}#b2{background:#6FA4F0}#b3{background:#F2A48E}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#2C3854;font-weight:600;cursor:pointer}
+.chk input{margin-top:3px;accent-color:#1F6FE0;width:16px;height:16px}
+.out{position:sticky;top:96px;background:#0E1A33;color:#EAF2FF;border-radius:28px;padding:30px}
+.outhead{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#A9B4C9}
+.hl{display:flex;align-items:center;gap:16px;margin:14px 0 22px;font-size:17px;line-height:1.4;color:#C3CCDD}
+.hl b{color:#fff}
+.hl .big{font-size:64px;font-weight:800;letter-spacing:-.05em;color:#fff;line-height:1}
+.funnel{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px}
+.funnel div{flex:1;text-align:center}
+.funnel b{display:block;font-size:26px;font-weight:800;color:#fff;letter-spacing:-.03em}
+.funnel span{font-size:12px;color:#A9B4C9;font-weight:600}
+.funnel i{font-style:normal;color:#5E6E90}
+.budget{margin:20px 0;padding:20px;border-radius:18px;background:#1F6FE0}
+.budget span{display:block;font-size:13px;font-weight:700;color:#DCE8FF}
+.budget b{display:block;font-size:38px;font-weight:800;letter-spacing:-.04em;color:#fff;margin:4px 0}
+.budget small{font-size:12px;color:#DCE8FF}
+.splithead{font-size:14px;font-weight:800;color:#fff;margin-bottom:10px}
+#s1{background:#22B07D}#s2{background:#6FA4F0}#s3{background:#F2A48E}
+.split ul{list-style:none;padding:0;margin:12px 0 0}
+.split li{display:flex;align-items:center;gap:10px;font-size:14px;color:#C3CCDD;padding:5px 0}
+.split li b{margin-left:auto;color:#fff}
+.split em{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.c1{background:#22B07D}.c2{background:#6FA4F0}.c3{background:#F2A48E}
+.insights{margin:20px 0}
+.ins{display:flex;gap:12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px;line-height:1.55;color:#C3CCDD}
+.ins b{color:#fff}
+.ins .ic{flex-shrink:0;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800}
+.ins.warn .ic{background:#FFE3D8;color:#C2421F}.ins.tip .ic{background:#D8F3E8;color:#13774F}.ins.info .ic{background:#DCE8FF;color:#1E63C9}
+.btn.wide{display:block;text-align:center;font-size:16px;padding:15px}
+.lnkbtn{display:block;width:100%;margin-top:10px;background:none;border:0;color:#C3CCDD;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline}
+.lnkbtn:hover{color:#fff}
+.assume{margin-top:28px;background:#fff;border:1px solid #ECE5D9;border-radius:22px;padding:6px 26px}
+.assume summary{font-size:16px}
+.assume ul{padding-left:20px;margin:6px 0 18px}
+.assume li{font-size:15px;line-height:1.65;color:#2C3854;margin-bottom:8px}
+.bump{animation:bump .35s ease}
+@keyframes bump{50%{transform:scale(1.06)}}
+@media (max-width:980px){.planner{grid-template-columns:1fr}.out{position:static}}
+@media (max-width:560px){.row3{grid-template-columns:1fr}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}.inputs,.out{padding:22px}.hl .big{font-size:52px}}
+@media (max-width:700px){.wrap,header nav{padding-left:20px;padding-right:20px}.navlinks{display:none}.cta>div{padding:56px 24px}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="../../">
+      <img src="../../assets/img/adsup-logo.png" alt="">
+      <span>AdsUp Marketing</span>
+    </a>
+    <div class="navlinks">
+      <a class="lnk" href="../../#process">How it works</a>
+      <a class="lnk" href="../../#services">Services</a>
+      <a class="lnk" href="../../#work">Websites</a>
+      <a class="lnk" href="../../#serve">Who we serve</a>
+      <a class="lnk" href="../../#about">About</a>
+      <a class="lnk" href="../../#faq">FAQ</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:18px">
+      <a class="lnk" href="tel:+15615995331" style="font-size:15px;font-weight:700">(561) 599-5331</a>
+      <a class="btn" href="#contact">Book a strategy call</a>
+    </div>
+  </nav>
+</header>
+<main>
+<section class="hero" style="padding-bottom:36px">
+  <div class="wrap">
+    <div class="crumbs"><a href="../../">Home</a> &nbsp;/&nbsp; Tools &nbsp;/&nbsp; Census gap planner</div>
+    <span class="eyebrow">Census gap planner</span>
+    <h1>What does it take to <span class="serif">fill your beds?</span></h1>
+    <p class="lede">Start with your census, not a marketing budget. Enter a few numbers about your program and see how many admits you need, how many calls that takes, and what a realistic monthly budget looks like. It takes about 2 minutes, and you don't need to give us your email.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="planner">
+    <!-- INPUTS -->
+    <form class="inputs" id="f" onsubmit="return false" aria-label="Your program">
+      <div class="step"><span>1</span>Your program</div>
+      <label class="fld">Level of care
+        <div class="seg" role="radiogroup" id="loc">
+          <button type="button" data-v="detox" data-los="7">Detox</button>
+          <button type="button" data-v="res" data-los="28" class="on">Residential</button>
+          <button type="button" data-v="php" data-los="21">PHP</button>
+          <button type="button" data-v="iop" data-los="45">IOP / OP</button>
+        </div>
+      </label>
+      <div class="row3">
+        <label class="fld">Beds or slots<input type="number" id="beds" min="1" value="40" inputmode="numeric"></label>
+        <label class="fld">Current average census<input type="number" id="cur" min="0" value="24" inputmode="numeric"></label>
+        <label class="fld">Target census<input type="number" id="tgt" min="0" value="34" inputmode="numeric"></label>
+      </div>
+      <label class="fld">Average length of stay <b id="losv">28 days</b>
+        <input type="range" id="los" min="3" max="90" value="28">
+      </label>
+
+      <div class="step"><span>2</span>Who you serve</div>
+      <p class="hint">Your payer mix changes how much of the pipeline you can admit. Drag to set the share of admits.</p>
+      <label class="fld">Commercial, out of network <b id="oonv">40%</b><input type="range" id="oon" min="0" max="100" value="40"></label>
+      <label class="fld">Commercial, in network <b id="innv">45%</b><input type="range" id="inn" min="0" max="100" value="45"></label>
+      <label class="fld">Medicaid or state funded <b id="mcdv">15%</b><input type="range" id="mcd" min="0" max="100" value="15"></label>
+      <div class="mixbar" aria-hidden="true"><i id="b1"></i><i id="b2"></i><i id="b3"></i></div>
+
+      <div class="step"><span>3</span>Your front door</div>
+      <label class="fld">Share of calls answered live, 24/7 <b id="ansv">80%</b><input type="range" id="ans" min="40" max="100" value="80"></label>
+      <label class="fld">Call-to-admit rate <b id="ratev">10%</b><input type="range" id="rate" min="2" max="30" value="10"></label>
+      <label class="chk"><input type="checkbox" id="unk"> I don't know my call-to-admit rate. Use the typical range.</label>
+    </form>
+
+    <!-- RESULTS -->
+    <aside class="out" aria-live="polite">
+      <div class="outhead">Your plan</div>
+      <div class="hl">
+        <div class="big" id="oAdm">+9</div>
+        <div>more admits a month to reach a census of <b id="oTgt">34</b></div>
+      </div>
+      <div class="funnel">
+        <div><b id="oCalls">106</b><span>inbound calls a month</span></div>
+        <i>→</i>
+        <div><b id="oQual">90</b><span>answered live</span></div>
+        <i>→</i>
+        <div><b id="oNew">9</b><span>new admits</span></div>
+      </div>
+
+      <div class="budget">
+        <span>Suggested monthly investment</span>
+        <b id="oBud">$18k – $24k</b>
+        <small>Includes media and management. Website builds are separate.</small>
+      </div>
+
+      <div class="split">
+        <div class="splithead">Where we'd put it</div>
+        <div class="sbar"><i id="s1"></i><i id="s2"></i><i id="s3"></i></div>
+        <ul>
+          <li><em class="c1"></em>Local SEO and Google Business Profile <b id="p1">20%</b></li>
+          <li><em class="c2"></em>SEO and content <b id="p2">30%</b></li>
+          <li><em class="c3"></em>Paid search <b id="p3">50%</b></li>
+        </ul>
+      </div>
+
+      <div class="insights" id="ins"></div>
+
+      <a class="btn wide" href="../../#contact">Walk through this plan on a call</a>
+      <button class="lnkbtn" type="button" id="emailBtn">Email me this plan</button>
+    </aside>
+  </div>
+
+  <details class="assume">
+    <summary>How we calculate this</summary>
+    <ul>
+      <li><b>Admits needed:</b> each bed turns over about 30 ÷ length of stay times a month, so a census of 34 with a 28-day stay needs about 36 admits a month to hold steady. We compare that to what your current census needs today.</li>
+      <li><b>Calls needed:</b> new admits ÷ your call-to-admit rate gives the calls you need answered. We then adjust for calls that aren't answered live.</li>
+      <li><b>Budget range:</b> based on cost per admit across AdsUp clients in 9 states, weighted by your payer mix. Medicaid and in-network programs can admit more of the pipeline, so they cost less per admit.</li>
+      <li><b>Channel split:</b> out-of-network programs lean harder on paid search. Medicaid and in-network programs get more from local search and content.</li>
+      <li>This is a planning estimate, not a quote or a guarantee. New markets, seasonality, and competition all move the numbers.</li>
+    </ul>
+  </details>
+</div>
+
+<section class="cta" id="contact" style="margin-top:72px">
+  <div>
+    <img src="../../assets/img/adsup-mark.png" alt="">
+    <h2>Want us to check your numbers <span class="serif">against your market?</span></h2>
+    <p>Book a strategy call. We'll pressure-test this plan with your real call data, your competitors, and what's already working.</p>
+    <div class="row">
+      <a class="w" href="../../#contact">Book a strategy call</a>
+      <a class="o" href="tel:+15615995331">Call (561) 599-5331</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="top">
+    <div style="flex:1 1 280px;max-width:360px">
+      <img src="../../assets/img/adsup-logo.png" alt="AdsUp Marketing, performance marketing company" style="width:96px;height:96px">
+      <p style="color:#C3CCDD;font-size:15px;line-height:1.6;margin:16px 0 0">Built by owners and operators, for owners and operators.</p>
+    </div>
+    <div class="cols">
+      <div><div class="h">Services</div><a class="flnk" href="../../#services">Web design &amp; development</a><a class="flnk" href="../../services/seo/">Behavioral health SEO</a><a class="flnk" href="../../#services">Behavioral health PPC</a><a class="flnk" href="../../#services">Call tracking &amp; attribution</a></div>
+      <div><div class="h">Company</div><a class="flnk" href="../../#about">About</a><a class="flnk" href="../../#process">How it works</a><a class="flnk" href="../../#faq">FAQ</a></div>
+      <div><div class="h">Contact</div><a class="flnk" href="tel:+15615995331">(561) 599-5331</a><a class="flnk" href="#contact">[EMAIL]</a></div>
+    </div>
+  </div>
+  <div class="bot"><span>© 2026 AdsUp Marketing</span><span><a class="flnk" href="../../">Home</a></span></div>
+</footer>
+<script>
+// Census gap planner. All math runs in the browser; nothing is sent anywhere.
+(function () {
+  // Cost per admit by payer, from AdsUp client averages. Treated as planning
+  // assumptions, shown to visitors only as a range.
+  var CPA = { oon: 3500, inn: 2250, mcd: 750 };
+  var BASE_ANSWER = 0.9;      // the CPA averages assume roughly 90% live answer
+  var TYPICAL_RATE = 0.1;     // used when the visitor doesn't know their rate
+  var $ = function (id) { return document.getElementById(id); };
+  var mix = { oon: 40, inn: 45, mcd: 15 };
+  var los = 28;
+
+  function n(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(x) {
+    if (x >= 1000) return '$' + (Math.round(x / 500) * 500 / 1000).toFixed(x < 10000 ? 1 : 0).replace(/\.0$/, '') + 'k';
+    return '$' + Math.round(x / 50) * 50;
+  }
+  function set(id, txt) {
+    var el = $(id);
+    if (el.textContent !== txt) { el.textContent = txt; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+  }
+
+  // Keep the three payer sliders at 100% by rescaling the other two.
+  function rebalance(changed) {
+    var keys = ['oon', 'inn', 'mcd'];
+    mix[changed] = +$(changed).value;
+    var others = keys.filter(function (k) { return k !== changed; });
+    var rest = 100 - mix[changed];
+    var sum = mix[others[0]] + mix[others[1]];
+    if (sum === 0) { mix[others[0]] = rest / 2; mix[others[1]] = rest / 2; }
+    else { mix[others[0]] = rest * mix[others[0]] / sum; mix[others[1]] = rest - mix[others[0]]; }
+    keys.forEach(function (k) { $(k).value = Math.round(mix[k]); });
+  }
+
+  function calc() {
+    var beds = n('beds'), cur = n('cur'), tgt = n('tgt');
+    var ans = +$('ans').value / 100;
+    var unknown = $('unk').checked;
+    $('rate').disabled = unknown;
+    var rate = unknown ? TYPICAL_RATE : +$('rate').value / 100;
+
+    var o = mix.oon / 100, i = mix.inn / 100, m = mix.mcd / 100;
+    $('oonv').textContent = Math.round(mix.oon) + '%';
+    $('innv').textContent = Math.round(mix.inn) + '%';
+    $('mcdv').textContent = Math.round(mix.mcd) + '%';
+    $('b1').style.flex = o; $('b2').style.flex = i; $('b3').style.flex = m;
+    $('losv').textContent = los + ' days';
+    $('ansv').textContent = Math.round(ans * 100) + '%';
+    $('ratev').textContent = unknown ? '8–12%' : Math.round(rate * 100) + '%';
+
+    var turns = 30 / los;
+    var needAt = tgt * turns, needNow = cur * turns;
+    var add = Math.max(0, needAt - needNow);
+    var addR = Math.round(add);
+    var qual = add / rate;
+    var inbound = qual / ans;
+
+    var blended = o * CPA.oon + i * CPA.inn + m * CPA.mcd;
+    var answerDrag = Math.max(1, BASE_ANSWER / ans);
+    var mid = add * blended * answerDrag;
+    var lo = mid * 0.85, hi = mid * 1.2;
+    if (unknown) { lo = mid * 0.75; hi = mid * 1.35; }
+
+    set('oAdm', (addR > 0 ? '+' : '') + addR);
+    set('oTgt', String(Math.round(tgt)));
+    set('oCalls', String(Math.round(inbound)));
+    set('oQual', String(Math.round(qual)));
+    set('oNew', String(addR));
+    set('oBud', add < 0.5 ? 'Hold steady' : money(lo) + ' – ' + money(hi));
+
+    // Channel split by payer mix.
+    var ppc = 0.6 * o + 0.45 * i + 0.2 * m;
+    var local = 0.15 * o + 0.2 * i + 0.35 * m;
+    if (los <= 10) { ppc += 0.08; local -= 0.04; }   // detox: urgent, same-day searches
+    var seo = 1 - ppc - local;
+    $('s1').style.flex = local; $('s2').style.flex = seo; $('s3').style.flex = ppc;
+    $('p1').textContent = Math.round(local * 100) + '%';
+    $('p2').textContent = Math.round(seo * 100) + '%';
+    $('p3').textContent = Math.round(ppc * 100) + '%';
+
+    // Insights.
+    var out = [];
+    if (tgt > beds && beds > 0) out.push(['warn', '!', 'Your target census is higher than your <b>' + beds + ' beds or slots</b>. Double-check the target, or plan for added capacity first.']);
+    if (add < 0.5) out.push(['tip', '✓', 'You\'re at or above your target. Your marketing goal is to <b>hold about ' + Math.round(needNow) + ' admits a month</b> and protect your rankings and local visibility.']);
+    if (ans < 0.9 && add >= 0.5) {
+      var inb95 = qual / 0.95;
+      var save = mid - add * blended * Math.max(1, BASE_ANSWER / 0.95);
+      out.push(['warn', '!', 'Answering <b>95% of calls live</b> instead of ' + Math.round(ans * 100) + '% means you\'d need about <b>' + Math.round(inbound - inb95) + ' fewer calls</b> a month' + (save > 250 ? ', worth roughly <b>' + money(save) + ' a month</b> in spend' : '') + '. About 1 in 4 calls come after hours.']);
+    }
+    out.push(['info', 'i', 'A ' + los + '-day stay means each bed turns over about <b>' + turns.toFixed(1) + ' times a month</b>. Holding a census of ' + Math.round(tgt) + ' takes about <b>' + Math.round(needAt) + ' admits a month</b>, not just the new ones.']);
+    if (m >= 0.4) out.push(['tip', '✓', 'With a large Medicaid share, <b>local search and your Google Business Profile</b> usually produce admits first, and at the lowest cost.']);
+    else if (o >= 0.5) out.push(['info', 'i', 'Out-of-network admits cost the most to win. <b>Paid search</b> carries the early months while organic authority builds.']);
+    out.push(['info', 'i', 'Expect paid search to produce calls within weeks, local search in <b>30 to 60 days</b>, and organic rankings in <b>3 to 6 months</b>.']);
+    $('ins').innerHTML = out.slice(0, 4).map(function (x) {
+      return '<div class="ins ' + x[0] + '"><span class="ic">' + x[1] + '</span><div>' + x[2] + '</div></div>';
+    }).join('');
+
+    window._plan = { addR: addR, inbound: Math.round(inbound), bud: $('oBud').textContent, tgt: Math.round(tgt) };
+  }
+
+  // Wire up the controls.
+  [].forEach.call(document.querySelectorAll('#loc button'), function (b) {
+    b.addEventListener('click', function () {
+      [].forEach.call(document.querySelectorAll('#loc button'), function (x) { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+      b.classList.add('on'); b.setAttribute('aria-checked', 'true');
+      los = +b.dataset.los; $('los').value = los; calc();
+    });
+  });
+  $('los').addEventListener('input', function () { los = +this.value; calc(); });
+  ['oon', 'inn', 'mcd'].forEach(function (k) { $(k).addEventListener('input', function () { rebalance(k); calc(); }); });
+  ['beds', 'cur', 'tgt'].forEach(function (k) { $(k).addEventListener('input', calc); });
+  ['ans', 'rate', 'unk'].forEach(function (k) { $(k).addEventListener('input', calc); });
+  $('emailBtn').addEventListener('click', function () {
+    var p = window._plan || {};
+    var body = 'My census gap plan from AdsUp Marketing:%0A%0A' +
+      'Target census: ' + p.tgt + '%0A' +
+      'Additional admits needed per month: ' + p.addR + '%0A' +
+      'Inbound calls needed per month: ' + p.inbound + '%0A' +
+      'Suggested monthly investment: ' + encodeURIComponent(p.bud) + '%0A%0A' +
+      'Planner: ' + encodeURIComponent(location.href);
+    location.href = 'mailto:?subject=' + encodeURIComponent('My census gap plan') + '&body=' + body;
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

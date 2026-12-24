@@ -1,0 +1,107 @@
+<main>
+<section class="hero" style="padding-bottom:36px">
+  <div class="wrap">
+    <div class="crumbs"><a href="../../">Home</a> &nbsp;/&nbsp; Tools &nbsp;/&nbsp; Census gap planner</div>
+    <span class="eyebrow">Census gap planner</span>
+    <h1>What does it take to <span class="serif">fill your beds?</span></h1>
+    <p class="lede">Start with your census, not a marketing budget. Enter a few numbers about your program and see how many admits you need, how many calls that takes, and what a realistic monthly budget looks like. It takes about 2 minutes, and you don't need to give us your email.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="planner">
+    <!-- INPUTS -->
+    <form class="inputs" id="f" onsubmit="return false" aria-label="Your program">
+      <div class="step"><span>1</span>Your program</div>
+      <label class="fld">Level of care
+        <div class="seg" role="radiogroup" id="loc">
+          <button type="button" data-v="detox" data-los="7">Detox</button>
+          <button type="button" data-v="res" data-los="28" class="on">Residential</button>
+          <button type="button" data-v="php" data-los="21">PHP</button>
+          <button type="button" data-v="iop" data-los="45">IOP / OP</button>
+        </div>
+      </label>
+      <div class="row3">
+        <label class="fld">Beds or slots<input type="number" id="beds" min="1" value="40" inputmode="numeric"></label>
+        <label class="fld">Current average census<input type="number" id="cur" min="0" value="24" inputmode="numeric"></label>
+        <label class="fld">Target census<input type="number" id="tgt" min="0" value="34" inputmode="numeric"></label>
+      </div>
+      <label class="fld">Average length of stay <b id="losv">28 days</b>
+        <input type="range" id="los" min="3" max="90" value="28">
+      </label>
+
+      <div class="step"><span>2</span>Who you serve</div>
+      <p class="hint">Your payer mix changes how much of the pipeline you can admit. Drag to set the share of admits.</p>
+      <label class="fld">Commercial, out of network <b id="oonv">40%</b><input type="range" id="oon" min="0" max="100" value="40"></label>
+      <label class="fld">Commercial, in network <b id="innv">45%</b><input type="range" id="inn" min="0" max="100" value="45"></label>
+      <label class="fld">Medicaid or state funded <b id="mcdv">15%</b><input type="range" id="mcd" min="0" max="100" value="15"></label>
+      <div class="mixbar" aria-hidden="true"><i id="b1"></i><i id="b2"></i><i id="b3"></i></div>
+
+      <div class="step"><span>3</span>Your front door</div>
+      <label class="fld">Share of calls answered live, 24/7 <b id="ansv">80%</b><input type="range" id="ans" min="40" max="100" value="80"></label>
+      <label class="fld">Call-to-admit rate <b id="ratev">10%</b><input type="range" id="rate" min="2" max="30" value="10"></label>
+      <label class="chk"><input type="checkbox" id="unk"> I don't know my call-to-admit rate. Use the typical range.</label>
+    </form>
+
+    <!-- RESULTS -->
+    <aside class="out" aria-live="polite">
+      <div class="outhead">Your plan</div>
+      <div class="hl">
+        <div class="big" id="oAdm">+9</div>
+        <div>more admits a month to reach a census of <b id="oTgt">34</b></div>
+      </div>
+      <div class="funnel">
+        <div><b id="oCalls">106</b><span>inbound calls a month</span></div>
+        <i>→</i>
+        <div><b id="oQual">90</b><span>answered live</span></div>
+        <i>→</i>
+        <div><b id="oNew">9</b><span>new admits</span></div>
+      </div>
+
+      <div class="budget">
+        <span>Suggested monthly investment</span>
+        <b id="oBud">$18k – $24k</b>
+        <small>Includes media and management. Website builds are separate.</small>
+      </div>
+
+      <div class="split">
+        <div class="splithead">Where we'd put it</div>
+        <div class="sbar"><i id="s1"></i><i id="s2"></i><i id="s3"></i></div>
+        <ul>
+          <li><em class="c1"></em>Local SEO and Google Business Profile <b id="p1">20%</b></li>
+          <li><em class="c2"></em>SEO and content <b id="p2">30%</b></li>
+          <li><em class="c3"></em>Paid search <b id="p3">50%</b></li>
+        </ul>
+      </div>
+
+      <div class="insights" id="ins"></div>
+
+      <a class="btn wide" href="../../#contact">Walk through this plan on a call</a>
+      <button class="lnkbtn" type="button" id="emailBtn">Email me this plan</button>
+    </aside>
+  </div>
+
+  <details class="assume">
+    <summary>How we calculate this</summary>
+    <ul>
+      <li><b>Admits needed:</b> each bed turns over about 30 ÷ length of stay times a month, so a census of 34 with a 28-day stay needs about 36 admits a month to hold steady. We compare that to what your current census needs today.</li>
+      <li><b>Calls needed:</b> new admits ÷ your call-to-admit rate gives the calls you need answered. We then adjust for calls that aren't answered live.</li>
+      <li><b>Budget range:</b> based on cost per admit across AdsUp clients in 9 states, weighted by your payer mix. Medicaid and in-network programs can admit more of the pipeline, so they cost less per admit.</li>
+      <li><b>Channel split:</b> out-of-network programs lean harder on paid search. Medicaid and in-network programs get more from local search and content.</li>
+      <li>This is a planning estimate, not a quote or a guarantee. New markets, seasonality, and competition all move the numbers.</li>
+    </ul>
+  </details>
+</div>
+
+<section class="cta" id="contact" style="margin-top:72px">
+  <div>
+    <img src="../../assets/img/adsup-mark.png" alt="">
+    <h2>Want us to check your numbers <span class="serif">against your market?</span></h2>
+    <p>Book a strategy call. We'll pressure-test this plan with your real call data, your competitors, and what's already working.</p>
+    <div class="row">
+      <a class="w" href="../../#contact">Book a strategy call</a>
+      <a class="o" href="tel:+15615995331">Call (561) 599-5331</a>
+    </div>
+  </div>
+</section>
+</main>
