@@ -69,8 +69,9 @@ header nav{max-width:1280px;margin:0 auto;padding:12px 32px;display:flex;align-i
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1B33}
 .brand img{height:52px;width:52px;display:block}
 .brand span{font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
-.navlinks{display:flex;gap:28px;font-size:15px;font-weight:600;flex-wrap:wrap}
+.navlinks{display:flex;gap:22px;font-size:15px;font-weight:600;flex-wrap:wrap}
 .navlinks a[aria-current]{color:#1E63C9}
+@media (max-width:1599px){.navphone{display:none}}
 /* hero */
 .hero{padding:56px 0 64px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-180px;top:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,#FFE3D8 0%,rgba(255,227,216,0) 70%);pointer-events:none}
@@ -188,9 +189,10 @@ footer .bot{max-width:1280px;margin:0 auto;padding:20px 32px 40px;display:flex;j
       <a class="lnk" href="../../#serve">Who we serve</a>
       <a class="lnk" href="../../#about">About</a>
       <a class="lnk" href="../../#faq">FAQ</a>
+      <a class="lnk" href="../../tools/budget-planner/" style="color:#E2603F">Budget planner</a>
     </div>
     <div style="display:flex;align-items:center;gap:18px">
-      <a class="lnk" href="tel:+15615995331" style="font-size:15px;font-weight:700">(561) 599-5331</a>
+      <a class="lnk navphone" href="tel:+15615995331" style="font-size:15px;font-weight:700">(561) 599-5331</a>
       <a class="btn" href="#contact">Book a strategy call</a>
     </div>
   </nav>
