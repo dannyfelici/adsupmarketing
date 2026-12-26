@@ -7,7 +7,7 @@ Staging build of the new adsup.marketing homepage, for team feedback. It's a sta
 - `index.html`: the homepage. The design markup sits in a `<template>` that `assets/js/dc-lite.js` renders.
 - `assets/js/home.js`: the page's interactions (hero journey, channel map, search funnel, tabs, FAQ).
 - `assets/img/`: AdsUp logo files.
-- `tools/build_from_canvas.py`: regenerates `index.html` and `assets/js/home.js` from the Claude design canvas file.
+- `tools/build_from_canvas.py`: originally generated `index.html` and `assets/js/home.js` from the Claude design canvas. Since the tabbed websites showcase (Dec 26, 2026), the staging homepage is ahead of the canvas, so edit `index.html` and `assets/js/home.js` directly. Running the script would overwrite those changes.
 
 ## Staging rules
 

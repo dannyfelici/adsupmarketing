@@ -1,6 +1,6 @@
 /* Generated from the design canvas by tools/build_from_canvas.py. */
 class Component extends DCLogic {
-  state = { step: 0, qi: 0, mode: 'all', sel: null, live: false, tab: 0, faq: 0, pProcess: 1, pServices: 1, pWork: 0, pStats: 1, pOps: 1, pRJ: 1 };
+  state = { step: 0, qi: 0, mode: 'all', sel: null, live: false, tab: 0, faq: 0, pProcess: 1, pServices: 1, pWork: 0, wsel: 0, wHover: false, wUser: false, pStats: 1, pOps: 1, pRJ: 1 };
 
   componentDidMount() {
     this.els = this.els || {};
@@ -13,6 +13,9 @@ class Component extends DCLogic {
     this.timer = setInterval(() => { const n = (this.state.step + 1) % 5; this.setState({ step: n, qi: n === 0 ? (this.state.qi + 1) % 6 : this.state.qi }); }, 1800);
     this.fq = 0; this.did = 0;
     this.dropTimer = setInterval(() => this.addDrop(), 2600);
+    // Demo websites rotate every 5 seconds until someone picks one or hovers the frame.
+    this.wTimer = setInterval(() => { if (!this.state.wHover && !this.state.wUser) this.setState({ wsel: (this.state.wsel + 1) % 5 }); }, 5000);
+    setTimeout(() => this.measure(), 60);
     setTimeout(() => {
       const de = document.documentElement;
       if (de.scrollHeight > window.innerHeight + 200 && window.innerHeight < 1400) this.measure();
@@ -24,6 +27,7 @@ class Component extends DCLogic {
     window.removeEventListener('resize', this.onScroll);
     clearInterval(this.timer);
     clearInterval(this.dropTimer);
+    clearInterval(this.wTimer);
     if (this.buildRaf) cancelAnimationFrame(this.buildRaf);
     (this.dropTOs || []).forEach((x) => clearTimeout(x));
   }
@@ -82,7 +86,8 @@ class Component extends DCLogic {
     const bp = r('process');
     if (bp && !this.buildArmed) { this.buildArmed = true; if (bp.top > vh * 0.5) this.setState({ pBuild: 0 }); }
     if (bp && this.state.pBuild === 0 && !this.buildRaf && bp.top < vh * 0.55) this.startBuild();
-    this.setState({ live: true, pWork: sticky('work'), pServices: reveal('services'), pStats: reveal('stats'), pOps: reveal('ops'), pRJ: reveal('rj') });
+    const stg = this.els.stage; const wScale = stg ? stg.clientWidth / 560 : 1;
+    this.setState({ live: true, wScale, pWork: sticky('work'), pServices: reveal('services'), pStats: reveal('stats'), pOps: reveal('ops'), pRJ: reveal('rj') });
   }
 
   renderVals() {
@@ -91,7 +96,7 @@ class Component extends DCLogic {
     const ease = (t) => 1 - Math.pow(1 - t, 3);
     if (!this._refs) {
       const set = (k) => (el) => { if (!this.els) this.els = {}; this.els[k] = el; };
-      this._refs = { process: set('process'), services: set('services'), work: set('work'), stats: set('stats'), ops: set('ops'), rj: set('rj') };
+      this._refs = { process: set('process'), services: set('services'), work: set('work'), stage: set('stage'), stats: set('stats'), ops: set('ops'), rj: set('rj') };
     }
 
     // Hero journey
@@ -323,16 +328,33 @@ class Component extends DCLogic {
     ];
     const platforms = pfData.concat(pfData).map((d) => ({ mark: d[0], name: d[1], role: d[2], tint: d[3], ink: d[4] }));
 
-    // Websites track
-    const pw = s.live ? s.pWork : 0;
+    // Websites showcase
+    const ws = s.wsel || 0;
+    const auto = !s.wHover && !s.wUser;
     const sites = [
-      ['A', 'Detox & residential', 'Photo-led hero with a 24/7 admissions bar', 'SUD'],
-      ['B', 'Mental health PHP/IOP', 'A self check-in that starts the conversation', 'MH'],
-      ['C', 'Dual diagnosis', 'Program finder that routes to the right level of care', 'DUAL'],
-      ['D', 'Outpatient MAT clinic', 'Mobile-first booking for same-week visits', 'MAT'],
-      ['E', 'Supportive housing', 'Editorial, home-like feel with a tour CTA', 'SLE']
-    ].map((d) => ({ isA: d[0] === 'A', isB: d[0] === 'B', isC: d[0] === 'C', isD: d[0] === 'D', isE: d[0] === 'E', title: d[1], sub: d[2], tag: d[3], url: 'yourfacility.com' }));
-    const workX = Math.round(ease(pw) * 1700);
+      ['A', 'Detox & residential', 'Photo-led hero with a 24/7 admissions bar', 'SUD', 'larkspurrecovery.com'],
+      ['B', 'Mental health PHP/IOP', 'A self check-in that starts the conversation', 'MH', 'tidewell.com'],
+      ['C', 'Dual diagnosis', 'Program finder that routes to the right level of care', 'DUAL', 'quarryhillwellness.com'],
+      ['D', 'Outpatient MAT clinic', 'Mobile-first booking for same-week visits', 'MAT', 'bramblecresthealth.com'],
+      ['E', 'Supportive housing', 'Editorial, home-like feel with a tour CTA', 'SLE', 'willethouse.com']
+    ].map((d, i) => {
+      const on = i === ws;
+      return {
+        isA: d[0] === 'A', isB: d[0] === 'B', isC: d[0] === 'C', isD: d[0] === 'D', isE: d[0] === 'E',
+        title: d[1], sub: d[2], tag: d[3], url: d[4],
+        pressed: on ? 'true' : 'false', hidden: on ? 'false' : 'true',
+        pick: () => this.setState({ wsel: i, wUser: true }),
+        bg: on ? '#FFFFFF' : 'rgba(255,255,255,0.45)', border: on ? '#1F6FE0' : '#E2DACC',
+        shadow: on ? '0 18px 36px -22px rgba(31,111,224,0.55)' : 'none',
+        tagBg: on ? '#E8F0FD' : '#FBF8F3', tagColor: on ? '#1E63C9' : '#5E6880',
+        prog: on && auto && this._wTick === ws ? 100 : 0, progT: on && auto ? 5 : 0,
+        op: on ? 1 : 0, dy: on ? 0 : 14
+      };
+    });
+    // Restart the progress bar on each new slide: render at 0 first, then grow to 100.
+    if (this._wTick !== ws) { const t = ws; setTimeout(() => { this._wTick = t; this.setState({}); }, 40); }
+    const wUrl = sites[ws].url;
+    const workX = 0;
 
     // Stats
     const pst = ease(s.live ? s.pStats : 1);
@@ -379,8 +401,8 @@ class Component extends DCLogic {
     return {
       steps, admitSrc, journeyPct: (s.step + 1) * 20, admitOp: admit ? 1 : 0, admitY: admit ? 0 : 14, admitScale: admit ? 1 : 0.9,
       platforms, refRJ: this._refs.rj, fb, fcards, drops, ...fmVals,
-      refProcess: this._refs.process, refServices: this._refs.services, refWork: this._refs.work, refStats: this._refs.stats, refOps: this._refs.ops,
-      processH: 'auto', workH: s.live ? '2400px' : 'auto',
+      refProcess: this._refs.process, refServices: this._refs.services, refWork: this._refs.work, refStage: this._refs.stage, wScale: s.wScale || 1, wUrl, wHoverOn: () => this.setState({ wHover: true }), wHoverOff: () => this.setState({ wHover: false }), refStats: this._refs.stats, refOps: this._refs.ops,
+      processH: 'auto', workH: 'auto',
       phases, replayBuild: () => this.startBuild(),
       edges, edgeLabels, gnodes, modes, panel, hasSel: !!sel || phSel != null, clearSel: () => this.setState({ sel: null, phase: null }),
       services, sites, workX, c1, c2, c3, c4, tabs, tab, team, faqs
