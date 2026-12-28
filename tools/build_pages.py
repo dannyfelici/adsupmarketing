@@ -80,7 +80,7 @@ def header(prefix, current=None):
     </div>
     <div style="display:flex;align-items:center;gap:18px">
       <a class="lnk navphone" href="{TEL}" style="font-size:15px;font-weight:700">{PHONE}</a>
-      <a class="btn" href="#contact">Book a strategy call</a>
+      <a class="btn" href="{prefix}contact/">Book a strategy call</a>
     </div>
   </nav>
 </header>'''
@@ -99,7 +99,7 @@ def footer(prefix):
     <div class="cols">
       <div><div class="h">Services</div>{link("addiction-treatment-marketing/", "Addiction treatment marketing")}{link("behavioral-health-marketing/", "Behavioral health marketing")}{link("services/seo/", "Behavioral health SEO")}{link("services/ppc/", "Behavioral health PPC")}{link("services/website-design/", "Web design &amp; development")}{link("services/call-tracking-vob-detection/", "Call tracking &amp; attribution")}</div>
       <div><div class="h">Company</div><a class="flnk" href="{prefix}#about">About</a><a class="flnk" href="{prefix}#process">How it works</a><a class="flnk" href="{prefix}tools/budget-planner/">Budget planner</a><a class="flnk" href="{prefix}#faq">FAQ</a></div>
-      <div><div class="h">Contact</div><a class="flnk" href="{TEL}">{PHONE}</a><a class="flnk" href="#contact">[EMAIL]</a></div>
+      <div><div class="h">Contact</div><a class="flnk" href="{TEL}">{PHONE}</a><a class="flnk" href="{prefix}contact/">[EMAIL]</a></div>
     </div>
   </div>
   <div class="bot"><span>© 2026 AdsUp Marketing</span><span><a class="flnk" href="{prefix or './'}">Home</a></span></div>
@@ -179,7 +179,7 @@ def page_html(p):
     <h1>{p["h1"]}</h1>
     <p class="lede">{p["lede"]}</p>
     <div class="ctas">
-      <a class="btn" href="#contact" style="font-size:16px;padding:15px 24px">Book a strategy call</a>
+      <a class="btn" href="{R}contact/" style="font-size:16px;padding:15px 24px">Book a strategy call</a>
       <a class="ghost" href="{R}tools/budget-planner/">Try the budget planner</a>
     </div>
     {proof}
@@ -212,7 +212,7 @@ def page_html(p):
     <h2>{p["cta_h2"]}</h2>
     <p>{p["cta_p"]}</p>
     <div class="row">
-      <a class="w" href="#contact">Book a strategy call</a>
+      <a class="w" href="{R}contact/">Book a strategy call</a>
       <a class="o" href="{TEL}">Call {PHONE}</a>
     </div>
   </div>
@@ -236,15 +236,49 @@ def page_html(p):
 '''
 
 
+
+def raw_page_html(p):
+    """A page with its own <main>, such as the contact page."""
+    R = "../" * p["path"].count("/")
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(p["title"])}</title>
+<meta name="description" content="{html.escape(p["description"])}">
+<!-- Staging build: keep it out of search results until launch. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="{SITE + p["path"]}">
+<link rel="icon" type="image/png" href="{R}assets/img/adsup-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>{CSS}{p.get("css", "")}</style>
+</head>
+<body>
+
+{header(R, p["path"])}
+
+{p["main"].replace("{R}", R)}
+
+{footer(R)}
+{p.get("script", "")}
+</body>
+</html>
+'''
+
+
 sys.path.insert(0, str(ROOT / "tools/src"))
 from pages_content import PAGES  # noqa: E402
+from contact import PAGE as CONTACT  # noqa: E402
 
 CSS = seo_css()
 
-for p in PAGES:
+for p in PAGES + [CONTACT]:
     out = ROOT / p["path"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(page_html(p))
+    out.write_text(raw_page_html(p) if p.get("raw") else page_html(p))
     print("Wrote", out.relative_to(ROOT))
 
 # Give the hand-written SEO page the shared header, dropdown styles, footer, and live related links.
@@ -258,6 +292,7 @@ for path, title in [("../../addiction-treatment-marketing/", "Addiction treatmen
                     ("../call-tracking-vob-detection/", "Call tracking and VOB detection")]:
     s = re.sub(r'<a class="soon" aria-disabled="true">' + re.escape(title) + r'<span>Coming soon · ',
                f'<a href="{path}">{title}<span>', s)
+s = s.replace('href="#contact"', 'href="../../contact/"')
 seo_path.write_text(s)
 print("Updated services/seo/index.html")
 
