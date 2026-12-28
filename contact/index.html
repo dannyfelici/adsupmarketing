@@ -268,7 +268,7 @@ footer .bot{max-width:1280px;margin:0 auto;padding:20px 32px 40px;display:flex;j
       </div>
       <div class="row2">
         <div class="q" data-req data-type="email"><label for="email">Work email</label><input type="email" id="email" name="email" autocomplete="email"><div class="err">Add a valid email.</div></div>
-        <div class="q"><label for="phone">Phone <span class="opt">(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+        <div class="q" data-req data-type="phone"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 555-0100"><div class="err">Add a phone number so we can reach you.</div></div>
       </div>
     </fieldset>
 
@@ -392,7 +392,7 @@ footer .bot{max-width:1280px;margin:0 auto;padding:20px 32px 40px;display:flex;j
       if (q.closest('[hidden]')) return;
       var el = q.querySelector('input,select,textarea');
       var v = (el.value || '').trim();
-      var bad = !v || (q.dataset.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      var bad = !v || (q.dataset.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || (q.dataset.type === 'phone' && v.replace(/\D/g, '').length < 10);
       q.classList.toggle('bad', bad);
       if (bad) { ok = false; if (!first) first = el; }
     });
@@ -414,13 +414,39 @@ footer .bot{max-width:1280px;margin:0 auto;padding:20px 32px 40px;display:flex;j
   });
   f.addEventListener('input', function(e){ var q = e.target.closest('.q.bad'); if (q) q.classList.remove('bad'); });
 
+
+  // CTM FormReactor takes flat fields: its own caller fields, plus one custom
+  // field per answer. Multi-select answers become one comma-separated string.
+  // The custom field API names must match the custom fields created in CTM.
+  function toCtm(d){
+    var j = function(v){ return [].concat(v || []).join(', '); };
+    var digits = (d.phone || '').replace(/\D/g, '');
+    if (digits.length === 11 && digits[0] === '1') digits = digits.slice(1);
+    return {
+      caller_name: d.name || '', email: d.email || '', phone_number: digits, country_code: '1',
+      visitor_sid: (window.__ctm && __ctm.config && __ctm.config.sid) || '',
+      custom_fields: {
+        su_role: j(d.role), su_facility: j(d.facility), su_website: j(d.website),
+        su_levels_of_care: j(d.levels), su_focus: j(d.focus), su_payers: j(d.payers),
+        su_locations: j(d.locations), su_states: j(d.states),
+        su_why_now: j(d.prompt), su_current_marketing: ({agency: 'An agency', freelancer: 'A freelancer or consultant', inhouse: 'Our own team', mix: 'A mix', none: 'No one right now'})[d.current_marketing] || '',
+        su_vendor_tenure: j(d.vendor_tenure), su_vendor_likes: j(d.vendor_likes),
+        su_vendor_issues: j(d.vendor_issues), su_vendor_frustrations: j(d.vendor_frustrations),
+        su_contract: j(d.contract), su_goals: j(d.goals), su_success: j(d.success),
+        su_budget: j(d.budget), su_timeline: j(d.timeline), su_referral_source: j(d.referral_source)
+      }
+    };
+  }
+
   back.addEventListener('click', function(){ show(cur - 1); });
   next.addEventListener('click', function(){
     if (!valid(cur)) return;
     if (cur < LAST) return show(cur + 1);
     var data = {};
     new FormData(f).forEach(function(v, k){ data[k] = data[k] ? [].concat(data[k], v) : v; });
-    if (FORM_ENDPOINT) fetch(FORM_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
+    var payload = toCtm(data);
+    if (FORM_ENDPOINT) fetch(FORM_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+    window._ctmPayload = payload;
     window._lastSubmission = data;
     var n = (data.name || '').trim().split(' ')[0];
     if (n) document.getElementById('doneName').textContent = n;
