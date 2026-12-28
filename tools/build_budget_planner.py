@@ -6,6 +6,7 @@ src = root/'tools/src'
 css_all = seo[seo.index('<style>')+7:seo.index('</style>')]
 base = css_all[:css_all.index('/* body layout */')]
 cta = css_all[css_all.index('/* cta + footer */'):css_all.index('@media (max-width:980px)')]
+dd = css_all[css_all.index('\n.dd{'):] if '\n.dd{' in css_all else ''
 mobile = '@media (max-width:700px){.wrap,header nav{padding-left:20px;padding-right:20px}.navlinks{display:none}.cta>div{padding:56px 24px}}\n'
 hdr = seo[seo.index('<header>'):seo.index('</header>')+9].replace(' aria-current="page"', '')
 ftr = seo[seo.index('<footer>'):seo.index('</footer>')+9].replace('class="flnk" href="./"', 'class="flnk" href="../../services/seo/"')
@@ -28,7 +29,7 @@ details summary{{cursor:pointer;list-style:none;font-weight:800;padding:18px 0;d
 details summary::-webkit-details-marker{{display:none}}
 details summary:after{{content:"+";font-size:24px;line-height:1;color:#1F6FE0}}
 details[open] summary:after{{content:"\\2013"}}
-{(src/'budget-planner.css').read_text()}{mobile}</style>
+{(src/'budget-planner.css').read_text()}{dd}{mobile}</style>
 </head>
 <body>
 {hdr}

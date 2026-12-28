@@ -23,3 +23,9 @@ python3 tools/build_from_canvas.py path/to/Main.dc.html
 ## Before launch
 
 The page renders in the browser with JavaScript. For production, rebuild it as server-rendered pages (for example, Astro + Keystatic, like the client rebuilds) so search engines and AI crawlers can read the content without running JavaScript.
+
+## Interior pages
+
+- `tools/build_pages.py` builds the hub and service pages from `tools/src/pages_content.py`, gives every interior page the same header (with the Services menu) and footer, and rebuilds the budget planner.
+- To add a page: add its copy to `tools/src/pages_content.py`, add it to `MENU` in `tools/build_pages.py` if it belongs in the Services menu, then run `python3 tools/build_pages.py`.
+- The homepage's Services menu lives in `index.html`. Update it by hand when `MENU` changes.

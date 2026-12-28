@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIPAA Call Tracking &amp; VOB Detection for Treatment Centers | AdsUp</title>
+<meta name="description" content="HIPAA call tracking for treatment centers, set up and run by former admissions leaders. Know which channels produce VOBs, opportunities, and admits.">
+<!-- Staging build: keep it out of search results until launch. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://adsup.marketing/services/call-tracking-vob-detection/">
+<link rel="icon" type="image/png" href="../../assets/img/adsup-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Service",
+   "name": "HIPAA call tracking and VOB detection",
+   "provider": {
+    "@type": "Organization",
+    "name": "AdsUp Marketing",
+    "url": "https://adsup.marketing/"
+   },
+   "areaServed": "US",
+   "url": "https://adsup.marketing/services/call-tracking-vob-detection/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://adsup.marketing/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Services",
+     "item": "https://adsup.marketing/#services"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Call tracking and VOB detection",
+     "item": "https://adsup.marketing/services/call-tracking-vob-detection/"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "name": "Danny Felici",
+   "jobTitle": "Partner",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "AdsUp Marketing"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is call tracking HIPAA compliant?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can be. It requires a BAA with the provider, controlled access to recordings and transcripts, and keeping caller details out of ad platforms."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you work with CallRail?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, we can work in CallRail if you're already on it. For most treatment centers, we recommend CTM."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who scores our calls?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your admissions team, ideally, because they know the outcomes. We can use CTM's AI to score call quality when that isn't possible."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you answer calls after hours?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We can set up a CTM AI phone agent to answer after-hours calls, collect basic information, and route urgent calls to your team. Danny: confirm how you want to describe this publicly."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FBF8F3;color:#0F1B33;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1E63C9}a:hover{color:#0F3F8C}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.btn{display:inline-block;transition:transform .2s ease,box-shadow .2s ease;background:#1F6FE0;color:#fff;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;text-decoration:none}
+.btn:hover{color:#fff;transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(31,111,224,.55)}
+.lnk{color:#2C3854;text-decoration:none}.lnk:hover{color:#1E63C9}
+.flnk{color:#C3CCDD;text-decoration:none}.flnk:hover{color:#fff}
+.todo{background:#FFF1B8;border-bottom:2px dashed #E0B400;padding:0 3px;border-radius:3px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.88);backdrop-filter:blur(12px);border-bottom:1px solid #ECE5D9}
+header nav{max-width:1280px;margin:0 auto;padding:12px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#0F1B33}
+.brand img{height:52px;width:52px;display:block}
+.brand span{font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
+.navlinks{display:flex;gap:22px;font-size:15px;font-weight:600;flex-wrap:wrap}
+.navlinks a[aria-current]{color:#1E63C9}
+@media (max-width:1599px){.navphone{display:none}}
+/* hero */
+.hero{padding:56px 0 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-180px;top:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,#FFE3D8 0%,rgba(255,227,216,0) 70%);pointer-events:none}
+.crumbs{font-size:14px;color:#5E6880;font-weight:600;position:relative;z-index:1}
+.crumbs a{color:#5E6880;text-decoration:none}.crumbs a:hover{color:#1E63C9}
+.eyebrow{display:inline-block;margin-top:28px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E2603F;background:#FFEDE6;padding:6px 12px;border-radius:999px}
+.hero h1{position:relative;z-index:1;font-size:clamp(40px,5.6vw,72px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:18px 0 0;max-width:980px}
+.hero h1 .serif{color:#E2603F}
+.hero .lede{position:relative;z-index:1;font-size:20px;line-height:1.6;color:#2C3854;max-width:760px;margin:22px 0 0}
+.hero .ctas{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;align-items:center}
+.ghost{border:2px solid #0F1B33;color:#0F1B33;font-weight:700;font-size:15px;padding:10px 20px;border-radius:999px;text-decoration:none}
+.ghost:hover{background:#0F1B33;color:#fff}
+.proof{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px;max-width:900px}
+.proof div{background:#fff;border:1px solid #ECE5D9;border-radius:20px;padding:20px 22px}
+.proof b{display:block;font-size:34px;letter-spacing:-.03em;font-weight:800;color:#0F1B33}
+.proof>div>span{font-size:14px;color:#5E6880;font-weight:600}
+.byline{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-top:36px;font-size:14px;color:#5E6880}
+.byline .av{flex-shrink:0;width:40px;height:40px;border-radius:50%;background:#0F1B33;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.byline strong{color:#0F1B33}
+/* body layout */
+.body{display:grid;grid-template-columns:240px minmax(0,1fr);gap:64px;padding:24px 0 96px}
+.toc{position:sticky;top:104px;align-self:start;font-size:14px}
+.toc p{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5E6880;margin:0 0 12px}
+.toc a{display:block;padding:7px 0 7px 14px;border-left:2px solid #ECE5D9;color:#2C3854;text-decoration:none;font-weight:600}
+.toc a:hover,.toc a.on{border-color:#1F6FE0;color:#1E63C9}
+article{max-width:780px}
+article section{scroll-margin-top:100px;padding-top:56px}
+article section:first-child{padding-top:0}
+article h2{font-size:clamp(30px,3.4vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin:0 0 18px}
+article h3{font-size:23px;letter-spacing:-.02em;font-weight:800;margin:36px 0 10px}
+article p,article li{font-size:18px;line-height:1.75;color:#2C3854}
+article p{margin:0 0 18px}
+article ul{padding-left:22px;margin:0 0 18px}
+article li{margin-bottom:8px}
+.callout{background:#0E1A33;color:#EAF2FF;border-radius:28px;padding:36px;margin:8px 0 0}
+.callout h2{color:#fff}
+.callout p{color:#C3CCDD}
+/* stages */
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:26px 0 22px}
+.stage{background:#fff;border:1px solid #ECE5D9;border-radius:18px;padding:16px 14px;position:relative}
+.stage .n{font-size:12px;font-weight:800;color:#E2603F}
+.stage b{display:block;font-size:14px;margin:4px 0 6px;hyphens:manual}
+.stage small{display:block;font-size:13px;line-height:1.45;color:#5E6880}
+.stage.ret{background:#EEF4FF;border-color:#C9DBFA}
+.mix{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:6px 0 8px}
+.mix i:first-child{flex:85;background:#1F6FE0}.mix i:last-child{flex:15;background:#F2A48E}
+.mixlbl{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#5E6880;margin-bottom:24px}
+/* checklist */
+.checks{list-style:none;padding:0!important}
+.checks li{position:relative;padding-left:34px}
+.checks li:before{content:"";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:#22B07D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.nos li:before{background:#E2603F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6.5 6.5l7 7M13.5 6.5l-7 7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/20px no-repeat}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.tl div{background:#fff;border:1px solid #ECE5D9;border-radius:20px;padding:22px}
+.tl .when{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1E63C9}
+.tl b{display:block;font-size:24px;letter-spacing:-.02em;margin:6px 0 8px}
+.tl p{font-size:15px;line-height:1.55;margin:0}
+/* watchdog */
+.wd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.wd div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px;font-size:15px;color:#EAF2FF;font-weight:600}
+.wd div span{display:block;font-size:13px;color:#A9B4C9;font-weight:500;margin-top:4px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22B07D;margin-right:8px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+/* results */
+.results{display:grid;gap:14px;margin-top:22px}
+.res{background:#fff;border:1px solid #ECE5D9;border-radius:22px;padding:24px 26px;display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}
+.res .big{font-size:40px;font-weight:800;letter-spacing:-.04em;color:#1F6FE0;line-height:1}
+.res .big small{display:block;font-size:13px;letter-spacing:0;color:#5E6880;font-weight:700;margin-top:6px}
+.res b{font-size:18px}
+.res p{font-size:16px;margin:6px 0 0}
+/* faq */
+details{border-bottom:1px solid #ECE5D9;padding:18px 0}
+summary{cursor:pointer;list-style:none;font-size:19px;font-weight:800;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:26px;line-height:1;color:#1F6FE0;font-weight:600}
+details[open] summary:after{content:"\2013"}
+details p{margin:12px 0 0}
+.related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.related a{display:block;background:#fff;border:1px solid #ECE5D9;border-radius:16px;padding:16px 18px;text-decoration:none;color:#0F1B33;font-weight:700;transition:border-color .2s,transform .2s}
+.related a.soon{opacity:.6;cursor:default}.related a:not(.soon):hover{border-color:#1F6FE0;transform:translateY(-2px)}
+.related a span{display:block;font-size:14px;color:#5E6880;font-weight:500;margin-top:4px}
+/* cta + footer */
+.cta{padding:0 20px 100px}
+.cta>div{position:relative;overflow:hidden;max-width:1240px;margin:0 auto;border-radius:36px;padding:80px 48px;text-align:center;background:#1F6FE0}
+.cta img{position:absolute;right:-60px;bottom:-70px;width:420px;opacity:.16;pointer-events:none}
+.cta h2{position:relative;font-size:clamp(34px,4.6vw,58px);font-weight:800;line-height:1.05;letter-spacing:-.035em;margin:0 auto;max-width:860px;color:#fff}
+.cta h2 .serif{color:#FFD2C4}
+.cta p{position:relative;color:#E6EFFF;font-size:19px;line-height:1.6;margin:18px auto 0;max-width:620px}
+.cta .row{position:relative;display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+.cta .w{background:#fff;color:#0F2F6B;font-weight:800;font-size:17px;padding:17px 28px;border-radius:999px;text-decoration:none}
+.cta .o{border:2px solid rgba(255,255,255,.8);color:#fff;font-weight:700;font-size:17px;padding:15px 26px;border-radius:999px;text-decoration:none}
+footer{background:#0E1A33;color:#EAF2FF}
+footer .top{max-width:1280px;margin:0 auto;padding:56px 32px;display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between}
+footer .cols{display:flex;gap:56px;flex-wrap:wrap;font-size:15px}
+footer .cols>div{display:flex;flex-direction:column;gap:10px}
+footer .h{font-weight:800;color:#fff}
+footer .bot{max-width:1280px;margin:0 auto;padding:20px 32px 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#A9B4C9}
+@media (max-width:980px){.body{grid-template-columns:1fr}.toc{display:none}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.wrap,header nav{padding-left:20px;padding-right:20px}.navlinks{display:none}.proof,.tl,.wd,.related{grid-template-columns:1fr}.res{grid-template-columns:1fr}.cta>div{padding:56px 24px}}
+
+.dd{position:relative;display:inline-block}
+.dd>a:after{content:"";display:inline-block;width:6px;height:6px;margin-left:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-3px) rotate(45deg)}
+.ddm{position:absolute;top:100%;left:-18px;padding-top:14px;display:none;z-index:60}
+.dd:hover .ddm,.dd:focus-within .ddm{display:block}
+.ddm>div{background:#fff;border:1px solid #ECE5D9;border-radius:18px;box-shadow:0 24px 48px -20px rgba(15,27,51,.28);padding:8px;width:330px}
+.ddm a{display:block;padding:10px 12px;border-radius:12px;text-decoration:none;color:#0F1B33;font-weight:700;font-size:14.5px;line-height:1.3}
+.ddm a span{display:block;font-weight:500;font-size:13px;color:#5E6880;margin-top:2px}
+.ddm a:hover,.ddm a[aria-current]{background:#F6F1E8}
+.ddm a[aria-current]{color:#1E63C9}
+
+.ptable{width:100%;border-collapse:separate;border-spacing:0;margin:8px 0 18px;background:#fff;border:1px solid #ECE5D9;border-radius:18px;overflow:hidden}
+.ptable th,.ptable td{text-align:left;padding:14px 18px;font-size:16px;border-bottom:1px solid #ECE5D9}
+.ptable th{background:#F6F1E8;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#5E6880}
+.ptable tr:last-child td{border-bottom:0}
+.ptable td b{font-size:20px;letter-spacing:-.02em}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding-left:48px;margin-bottom:16px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:#FFEDE6;color:#E2603F;font-weight:800;font-size:15px;display:grid;place-items:center}
+.chan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.chan div{background:#fff;border:1px solid #ECE5D9;border-radius:18px;padding:18px 20px}
+.chan b{display:block;font-size:17px;margin-bottom:6px}
+.chan p{font-size:15px;line-height:1.55;margin:0}
+.chan .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+@media (max-width:700px){.chan{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="../../">
+      <img src="../../assets/img/adsup-logo.png" alt="">
+      <span>AdsUp Marketing</span>
+    </a>
+    <div class="navlinks">
+      <a class="lnk" href="../../#process">How it works</a>
+      <div class="dd">
+        <a class="lnk" href="../../#services">Services</a>
+        <div class="ddm">
+          <div>
+            <a href="../../addiction-treatment-marketing/">Addiction treatment marketing<span>How every channel works together for rehabs</span></a>
+            <a href="../../behavioral-health-marketing/">Behavioral health marketing<span>For PHP, IOP, and residential mental health</span></a>
+            <a href="../../services/seo/">Addiction treatment SEO<span>Local first, content mapped to the stages of change</span></a>
+            <a href="../../services/call-tracking-vob-detection/" aria-current="page">Call tracking and VOB detection<span>Know which calls became admits</span></a>
+            <a href="../../tools/budget-planner/">Census gap planner<span>Plan a budget from your census</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="lnk" href="../../#work">Websites</a>
+      <a class="lnk" href="../../#serve">Who we serve</a>
+      <a class="lnk" href="../../#about">About</a>
+      <a class="lnk" href="../../#faq">FAQ</a>
+      <a class="lnk" href="../../tools/budget-planner/" style="color:#E2603F">Budget planner</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:18px">
+      <a class="lnk navphone" href="tel:+15615995331" style="font-size:15px;font-weight:700">(561) 599-5331</a>
+      <a class="btn" href="#contact">Book a strategy call</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="crumbs"><a href="../../">Home</a> &nbsp;/&nbsp; <a href="../../#services">Services</a> &nbsp;/&nbsp; Call tracking and VOB detection</div>
+    <span class="eyebrow">HIPAA call tracking</span>
+    <h1>Know which calls became VOBs, and which became <span class="serif">admits</span></h1>
+    <p class="lede">Call tracking software tells you how many calls came in. It doesn't tell you which ones mattered. We set up HIPAA call tracking for treatment centers, connect it to your marketing, and track every call through to the outcome that counts: a verification of benefits (VOB), a qualified opportunity, or an admit.</p>
+    <div class="ctas">
+      <a class="btn" href="#contact" style="font-size:16px;padding:15px 24px">Book a strategy call</a>
+      <a class="ghost" href="../../tools/budget-planner/">Try the budget planner</a>
+    </div>
+    <div class="proof"><div><b>1 in 4</b><span>calls to our clients come after hours</span></div><div><b>80</b><span>websites managed across 9 states</span></div><div><b>BAA</b><span>AdsUp signs business associate agreements</span></div></div>
+    <div class="byline"><div class="av">DF</div><div>Written by <strong>Danny Felici</strong>, Partner. Former national director of admissions and contact center operations lead for 15 treatment centers.</div></div>
+  </div>
+</section>
+
+<div class="wrap body">
+  <nav class="toc" aria-label="On this page">
+    <p>On this page</p>
+    <a href="#hipaa">What HIPAA requires</a>
+    <a href="#ctm">Why CTM</a>
+    <a href="#scoring">How calls get scored</a>
+    <a href="#listen">What we listen for</a>
+    <a href="#reporting">Reporting</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+
+  <article>
+    <section id="hipaa">
+      <p>We're not a software company. We're former admissions and contact center leaders who run the software for you.</p>
+      <h2>What HIPAA call tracking has to get right</h2>
+      <p>Every tracked call carries a caller ID, and often a recording and a transcript. For a treatment center, that's sensitive information. HIPAA-compliant call tracking means:</p>
+      <ul class="checks">
+        <li><strong>A business associate agreement (BAA)</strong> with your call tracking provider and with your agency. AdsUp signs BAAs.</li>
+        <li><strong>Recordings and transcripts that stay in the call tracking platform</strong>, with access limited to the people who need it.</li>
+        <li><strong>Nothing identifying reaches ad platforms.</strong> Google Ads and Analytics receive conversion signals, not caller details or what was said on the call.</li>
+        <li><strong>Forms and chat held to the same standard</strong>, including insurance verification forms.</li>
+      </ul>
+    </section>
+
+    <section id="ctm">
+      <h2>Why we use CallTrackingMetrics</h2>
+      <p>We run call tracking on CallTrackingMetrics (CTM) for most clients, because it's the best fit for treatment centers of the size we usually work with:</p>
+      <ul class="checks">
+        <li><strong>It's easier to use</strong>, for our team and for yours.</li>
+        <li><strong>It now has number pools</strong>, which used to be CallRail's main advantage.</li>
+        <li><strong>Its automation, integrations, and AI features are strong.</strong> Forms and chat are solid too.</li>
+        <li><strong>It can run AI phone agents.</strong> Standalone AI receptionist vendors can charge $1,000 a month or more. CTM lets us offer after-hours AI coverage at a fraction of that.</li>
+      </ul>
+      <p>Invoca is a good fit for very large operations. CTM handles large operations too, and it works especially well for owner-operated programs.</p>
+    </section>
+
+    <section id="scoring">
+      <h2>How calls get scored</h2>
+      <p>Tracking a call is only useful if you know what happened on it. We sort calls into good opportunities, bad opportunities, and admits, and we send those outcomes back to Google Ads so campaigns learn to find more of the calls that turn into admits.</p>
+      <p>Scoring is a shared job. Your admissions team knows the outcome of each call, so we ask your team to mark good and bad opportunities and admits. If your team isn't set up for that yet, we can use CTM's AI to identify call quality in the meantime. Either way, understanding call quality is essential to running an effective campaign.</p>
+    </section>
+
+    <section id="listen">
+      <div class="callout">
+        <h2>What we listen for on a call</h2>
+        <p>We've spent years in admissions, so we listen to calls the way an admissions director would:</p>
+        <div class="wd">
+          <div>The brand, said clearly<span>Does the rep name the facility when they answer?</span></div>
+          <div>A warm, open tone<span>Do they sound ready for a real conversation?</span></div>
+          <div>Listening first<span>Callers share much of what the assessment needs in the first few minutes.</span></div>
+          <div>Notes taken<span>Callers hate repeating themselves. Notes carry into the pre-admission assessment.</span></div>
+        </div>
+        <p style="margin-top:18px">We also listen for a clear path: the rep should guide the caller through clinical and financial fit without roadblocks. When we see patterns, like missed calls, long holds, or callers dropping off at the same step, we tell you and help you fix them.</p>
+      </div>
+    </section>
+
+    <section id="reporting">
+      <h2>Reporting at the facility level</h2>
+      <p>We report on opportunities and admits by channel, for each facility. One thing surprises almost every owner: the "direct" channel. Direct traffic is usually people who already know your name. They saw an ad, read an article, or got a referral, then typed your URL or opened it from their browser history later.</p>
+      <p>Owners want every admit tied to one channel, but people rarely search that neatly. We'll show you how to read direct traffic, and how your channels work together to produce it.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Call tracking FAQs</h2>
+      <details open><summary>Is call tracking HIPAA compliant?</summary><p>It can be. It requires a BAA with the provider, controlled access to recordings and transcripts, and keeping caller details out of ad platforms.</p></details>
+      <details><summary>Do you work with CallRail?</summary><p>Yes, we can work in CallRail if you're already on it. For most treatment centers, we recommend CTM.</p></details>
+      <details><summary>Who scores our calls?</summary><p>Your admissions team, ideally, because they know the outcomes. We can use CTM's AI to score call quality when that isn't possible.</p></details>
+      <details><summary>Can you answer calls after hours?</summary><p>We can set up a CTM AI phone agent to answer after-hours calls, collect basic information, and route urgent calls to your team. <span class="todo">Danny: confirm how you want to describe this publicly.</span></p></details>
+
+      <h3>Related</h3>
+      <div class="related"><a href="../../addiction-treatment-marketing/">Addiction treatment marketing<span>How every channel works together</span></a><a href="../../services/seo/">Addiction treatment SEO<span>Local first, then content</span></a><a class="soon" aria-disabled="true">Rehab PPC<span>Coming soon · Google Ads managed for admits</span></a><a class="soon" aria-disabled="true">HIPAA-compliant marketing<span>Coming soon · Tracking without the risk</span></a></div>
+    </section>
+  </article>
+</div>
+
+<section class="cta" id="contact">
+  <div>
+    <img src="../../assets/img/adsup-mark.png" alt="">
+    <h2>Find out what your calls are <span class="serif">really telling you</span></h2>
+    <p>Book a strategy call. We'll look at how your calls are tracked today and where opportunities are slipping through.</p>
+    <div class="row">
+      <a class="w" href="#contact">Book a strategy call</a>
+      <a class="o" href="tel:+15615995331">Call (561) 599-5331</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="top">
+    <div style="flex:1 1 280px;max-width:360px">
+      <img src="../../assets/img/adsup-logo.png" alt="AdsUp Marketing, performance marketing company" style="width:96px;height:96px">
+      <p style="color:#C3CCDD;font-size:15px;line-height:1.6;margin:16px 0 0">Built by owners and operators, for owners and operators.</p>
+    </div>
+    <div class="cols">
+      <div><div class="h">Services</div><a class="flnk" href="../../addiction-treatment-marketing/">Addiction treatment marketing</a><a class="flnk" href="../../behavioral-health-marketing/">Behavioral health marketing</a><a class="flnk" href="../../services/seo/">Behavioral health SEO</a><a class="flnk" href="../../#services">Behavioral health PPC</a><a class="flnk" href="../../#services">Web design &amp; development</a><a class="flnk" href="../../services/call-tracking-vob-detection/">Call tracking &amp; attribution</a></div>
+      <div><div class="h">Company</div><a class="flnk" href="../../#about">About</a><a class="flnk" href="../../#process">How it works</a><a class="flnk" href="../../tools/budget-planner/">Budget planner</a><a class="flnk" href="../../#faq">FAQ</a></div>
+      <div><div class="h">Contact</div><a class="flnk" href="tel:+15615995331">(561) 599-5331</a><a class="flnk" href="#contact">[EMAIL]</a></div>
+    </div>
+  </div>
+  <div class="bot"><span>© 2026 AdsUp Marketing</span><span><a class="flnk" href="../../">Home</a></span></div>
+</footer>
+
+<script>
+// Highlight the current section in the on-page menu.
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if(!('IntersectionObserver' in window)||!links.length)return;
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a)a.classList.add('on')}})},{rootMargin:'-30% 0px -60% 0px'});
+  Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+})();
+</script>
+</body>
+</html>
