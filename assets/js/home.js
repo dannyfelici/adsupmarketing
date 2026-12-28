@@ -326,7 +326,13 @@ class Component extends DCLogic {
       ['CTM', 'CallTrackingMetrics', 'Call tracking', '#FDECE7', '#C24A2E'], ['GA4', 'Google Analytics 4', 'Analytics', '#E3F6EE', '#1C7A5E'],
       ['GSC', 'Google Search Console', 'Search data', '#E3F6EE', '#1C7A5E']
     ];
-    const platforms = pfData.concat(pfData).map((d) => ({ mark: d[0], name: d[1], role: d[2], tint: d[3], ink: d[4] }));
+    // Logo files live in assets/img/platforms/. Leave a slug out of PF_LOGOS and the tile shows initials instead.
+    const PF_LOGOS = window.PF_LOGOS || {};
+    const slug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const platforms = pfData.concat(pfData).map((d) => {
+      const logo = PF_LOGOS[slug(d[1])];
+      return { mark: d[0], name: d[1], role: d[2], tint: logo ? '#FFFFFF' : d[3], ink: d[4], logo: logo ? 'assets/img/platforms/' + logo : '', hasLogo: !!logo, noLogo: !logo };
+    });
 
     // Websites showcase
     const ws = s.wsel || 0;

@@ -134,7 +134,7 @@ a{color:#1E63C9}a:hover{color:#0F3F8C}
     <div style="display: flex; gap: 14px; width: max-content; animation: marquee 50s linear infinite">
       <sc-for list="{{ platforms }}" as="pf" hint-placeholder-count="18">
         <div style="flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 20px 12px 12px; border-radius: 14px; border: 1px solid #ECE5D9; background: #FBF8F3">
-          <div style="width: 36px; height: 36px; border-radius: 10px; background: {{ pf.tint }}; color: {{ pf.ink }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px">{{ pf.mark }}</div>
+          <div style="width: 36px; height: 36px; border-radius: 10px; background: {{ pf.tint }}; color: {{ pf.ink }}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; overflow: hidden"><sc-if value="{{ pf.hasLogo }}"><img src="{{ pf.logo }}" alt="" style="width: 26px; height: 26px; object-fit: contain"></sc-if><sc-if value="{{ pf.noLogo }}">{{ pf.mark }}</sc-if></div>
           <div><div style="font-weight: 800; font-size: 15px; color: #0F1B33; white-space: nowrap">{{ pf.name }}</div><div style="font-size: 12px; color: #5E6880; white-space: nowrap">{{ pf.role }}</div></div>
         </div>
       </sc-for>
@@ -603,6 +603,7 @@ a{color:#1E63C9}a:hover{color:#0F3F8C}
 </div>
 </template>
 <script src="assets/js/dc-lite.js"></script>
+<script>window.PF_LOGOS = {};</script>
 <script src="assets/js/home.js"></script>
 <script>dcLite.mount(Component, document.getElementById('app'), document.getElementById('root'));</script>
 </body>
