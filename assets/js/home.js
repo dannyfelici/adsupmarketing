@@ -397,7 +397,7 @@ class Component extends DCLogic {
       ['How are you different from other agencies?', 'We’re former owners and operators. We build around what fills census, and you never have to explain your industry to us.'],
       ['Do you replace our existing marketing setup?', 'No. We enhance what’s working, fix what’s broken, and connect it so every channel is measured the same way.'],
       ['What services do you offer?', 'Web design and development, SEO, PPC, social media, content, local citations, call tracking, conversion rate optimization, and admissions workflow support.'],
-      ['How fast will we see results?', 'Quick wins typically land in 60–90 days. Sustainable growth builds over 3–6 months.']
+      ['How fast will we see results?', 'Quick wins typically land in 30–60 days, usually from local search. Sustainable growth builds over 3–6 months.']
     ];
     const faqs = faqData.map((d, i) => {
       const open = s.faq === i;
